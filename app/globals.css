@@ -11,7 +11,7 @@
   color-scheme: light;
 }
 
-/* Expose the variables as Tailwind colours: bg-surface, text-muted, border-border... */
+/* vars as Tailwind colours: bg-surface, text-muted, border-border... */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

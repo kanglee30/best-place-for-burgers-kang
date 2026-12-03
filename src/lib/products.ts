@@ -1,6 +1,5 @@
 import { cacheLife } from "next/cache";
 
-// Field names match the API response, hence `calorie` rather than `calories`.
 export type Product = {
   id: string;
   name: string;

@@ -1,28 +1,28 @@
 import { Suspense } from "react";
-import { ProductGrid, ProductGridSkeleton } from "@/components/product_grid";
-import { filterProducts } from "@/lib/filter_products";
-import { getProducts } from "@/lib/products";
+import { FilterLinks } from "@/components/menu/filter_link";
+import { FilteredMenu } from "@/components/menu/filtered_menu";
+import { ProductGrid } from "@/components/menu/product_grid";
+import { getProducts } from "@/lib/menu/product";
 
-type Props = PageProps<"/">;
+export default async function MenuPage() {
+  // cached, full menu in prerendered HTML
+  const products = await getProducts();
 
-export default function MenuPage({ searchParams }: Props) {
   return (
     <>
       <h1 className="mb-6 text-3xl font-bold">Menu</h1>
 
-      <Suspense fallback={<ProductGridSkeleton />}>
-        <MenuResults searchParams={searchParams} />
+      {/* filters only known per request, full menu as fallback */}
+      <Suspense
+        fallback={
+          <>
+            <FilterLinks filters={{}} />
+            <ProductGrid products={products} />
+          </>
+        }
+      >
+        <FilteredMenu products={products} />
       </Suspense>
     </>
   );
-}
-
-async function MenuResults({ searchParams }: Pick<Props, "searchParams">) {
-  const [{ search }, allProducts] = await Promise.all([
-    searchParams,
-    getProducts(),
-  ]);
-  const query = typeof search === "string" ? search : "";
-
-  return <ProductGrid products={filterProducts(allProducts, query)} />;
 }

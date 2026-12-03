@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-
+import { BackButton } from "@/components/ui/back_button";
 import {
   ProductDetails,
   ProductDetailsSkeleton,
-} from "@/components/product_details";
-import { getProductBySlug, getProducts } from "@/lib/products";
+} from "@/components/menu/product_detail";
+import { getProductBySlug, getProducts } from "@/lib/menu/product";
 
 type Props = PageProps<"/products/[slug]">;
 
@@ -31,12 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function ProductPage({ params }: Props) {
   return (
     <>
-      <Link
-        href="/"
-        className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-text"
-      >
-        Back to menu
-      </Link>
+      <BackButton />
       <Suspense fallback={<ProductDetailsSkeleton />}>
         <ProductContent params={params} />
       </Suspense>
