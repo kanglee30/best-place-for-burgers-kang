@@ -24,7 +24,7 @@ export const FAKE_PRODUCTS: RawProduct[] = [
     id: "1333",
     name: "Kale Caesar",
     price: 509,
-    image: "https://images.unsplash.com/photo-1700089483464-4f76cc3d360b",
+    image: "https://images.unsplash.com/photo-1594470603337-2e8778fda2be",
     description:
       "Shredded kale Caesar dressing.",
     calorie: 180,
