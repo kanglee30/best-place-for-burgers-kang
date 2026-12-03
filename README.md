@@ -15,7 +15,6 @@ npm run dev
 
 Open http://localhost:3000
 
-
 ## Notes
 
 - Filters live in the URL, e.g. `/?search=cheese&protein=beef&caloriesUnder=800`
