@@ -4,6 +4,8 @@ Burger menu with search, filters and a cart.
 
 Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4.
 
+Inspired by - https://www.mcmaster.com/
+
 ## Run
 
 ```bash
