@@ -6,7 +6,7 @@ import { useState, type ComponentProps, type FormEvent } from "react";
 import { SearchIcon } from "@/components/ui/icons";
 import { menuHref, readMenuFilters } from "@/lib/routes";
 
-/** menu: filters as you type, other pages: Enter goes to /?search=… */
+/** menu: filters as you type, other pages: Enter goes to /?search=... */
 export function SearchBox() {
   const onMenu = usePathname() === menuHref();
   const { search, ...filters } = readMenuFilters(useSearchParams());

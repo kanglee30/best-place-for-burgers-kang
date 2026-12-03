@@ -8,7 +8,7 @@ export const PROTEINS = [
   { protein: "chicken", label: "Chicken" },
 ] as const;
 
-// "beef" | "chicken", read off the list: any item ([number]), its protein field
+// "beef" | "chicken"
 export type Protein = (typeof PROTEINS)[number]["protein"];
 
 export function isProtein(value: unknown): value is Protein {

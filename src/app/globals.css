@@ -24,8 +24,21 @@
   color-scheme: dark;
 }
 
+/* 90s personal homepage */
+[data-theme="geocities"] {
+  --bg: #00f;
+  --surface: #000;
+  --text: #ff0;
+  --muted: #0f0;
+  --border: #c0c0c0;
+  --accent: #0ee;
+  --accent-text: #000;
+  color-scheme: dark;
+}
+
 /* dark: follows the toggle not the OS */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant geo (&:where([data-theme="geocities"], [data-theme="geocities"] *));
 
 /* vars as Tailwind colours: bg-surface, text-muted, border-border... */
 @theme inline {
@@ -39,9 +52,78 @@
   --font-sans: var(--font-geist-sans);
 }
 
+@theme {
+  --animate-marquee: marquee 15s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+  /* steps(1) so it jumps between 2 frames like a gif */
+  --animate-wiggle: wiggle 0.6s steps(1) infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-15deg);
+    }
+    50% {
+      transform: rotate(15deg);
+    }
+  }
+}
+
+/* green stars on black, the old nav bar tile */
+@utility starfield {
+  background: #1a1a1a
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='lime'><defs><path id='s' d='M0-6 1.4-1.9 5.7-1.9 2.3.7 3.5 4.9 0 2.4-3.5 4.9-2.3.7-5.7-1.9-1.4-1.9z'/></defs><use href='%23s' transform='translate(24 16) rotate(-10)'/><use href='%23s' transform='translate(130 41) scale(.8)'/><use href='%23s' transform='translate(73 83) rotate(15) scale(1.3)'/><use href='%23s' transform='translate(22 135) scale(.9)'/><use href='%23s' transform='translate(135 141) rotate(-20) scale(1.1)'/></svg>");
+}
+
 body {
   background: var(--bg);
   color: var(--text);
+}
+
+[data-theme="geocities"] body {
+  /* blue satin */
+  background: repeating-linear-gradient(
+    45deg,
+    #00008b,
+    #00f 10px,
+    #0000c0 18px,
+    #00f 26px,
+    #00008b 36px
+  );
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive;
+  text-transform: uppercase;
+  -webkit-font-smoothing: none;
+}
+
+[data-theme="geocities"] h1 {
+  color: #f00;
+  font-size: 44px;
+}
+
+[data-theme="geocities"] h2 {
+  color: #fc0;
+}
+
+/* red on blue is hard to read without it */
+[data-theme="geocities"] :is(h1, h2, h3) {
+  text-shadow: 2px 2px #000;
+}
+
+/* outside a layer so it beats rounded-* */
+[data-theme="geocities"] * {
+  border-radius: 0;
 }
 
 :focus-visible {

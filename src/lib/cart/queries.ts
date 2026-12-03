@@ -3,7 +3,7 @@ import { getProducts } from "@/lib/menu/products";
 import { countItems, toCartItems } from "./cart";
 import { readCart, readRecentCart } from "./cookie";
 
-// r looking at the cart: what's in it, how many items, the badge count.
+// reads only: what's in the cart, how many items, the badge count
 
 export async function getCartItems() {
   const [cart, products] = await Promise.all([readCart(), getProducts()]);

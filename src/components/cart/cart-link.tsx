@@ -16,7 +16,7 @@ export function CartLink({ count = 0 }: { count?: number }) {
     <Link
       href={cartHref()}
       aria-label={label}
-      className="relative rounded-full p-2 hover:bg-border"
+      className="relative rounded-full p-2 hover:bg-border geo:hover:bg-text geo:hover:text-bg"
     >
       <CartIcon />
       {count > 0 && (

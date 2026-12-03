@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
+import { GeocitiesFooter } from "@/components/layout/geocities-footer";
 import { Header } from "@/components/layout/header";
 import { ToastProvider } from "@/components/ui/toast";
 import "./globals.css";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ToastProvider>
           <Header />
           <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+          <GeocitiesFooter />
         </ToastProvider>
       </body>
     </html>

@@ -49,9 +49,15 @@ function FilterLink({ href, active, children }: FilterLinkProps) {
       className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors ${
         active
           ? "border-accent bg-accent text-accent-text"
-          : "border-border bg-surface hover:bg-border"
+          : "border-border bg-surface hover:bg-border geo:hover:bg-text geo:hover:text-bg"
       }`}
     >
+      <span
+        aria-hidden="true"
+        className="mr-1.5 hidden -rotate-6 bg-[#f00] px-1 text-xs text-[#ff0] motion-safe:animate-blink geo:inline-block"
+      >
+        new!
+      </span>
       {children}
     </Link>
   );

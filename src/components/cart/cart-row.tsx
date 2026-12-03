@@ -66,7 +66,7 @@ export function CartRow({ item, onDecrease, onIncrease, onRemove }: Props) {
         type="button"
         onClick={onRemove}
         aria-label={`Remove ${product.name} from cart`}
-        className="rounded-full p-2 text-muted hover:bg-border hover:text-accent"
+        className="rounded-full p-2 text-muted hover:bg-border hover:text-accent geo:hover:bg-text geo:hover:text-bg"
       >
         <TrashIcon />
       </button>
@@ -78,7 +78,7 @@ function QuantityButton(props: ComponentProps<"button">) {
   return (
     <button
       type="button"
-      className="h-8 w-8 rounded-full border border-border font-semibold hover:bg-border disabled:opacity-40"
+      className="h-8 w-8 rounded-full border border-border font-semibold hover:bg-border disabled:opacity-40 geo:hover:bg-text geo:hover:text-bg"
       {...props}
     />
   );

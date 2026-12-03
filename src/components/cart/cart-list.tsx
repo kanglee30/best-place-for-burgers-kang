@@ -30,7 +30,7 @@ export function CartList({ items: serverItems }: { items: CartItem[] }) {
         <button
           type="button"
           onClick={clearAll}
-          className="rounded-full px-3 py-1 text-sm font-medium text-muted hover:bg-border hover:text-accent"
+          className="rounded-full px-3 py-1 text-sm font-medium text-muted hover:bg-border hover:text-accent geo:hover:bg-text geo:hover:text-bg"
         >
           Clear all
         </button>

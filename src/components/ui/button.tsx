@@ -10,10 +10,10 @@ export function Button({ variant = "primary", size = "md", ...props }: Props) {
   return (
     <button
       type="button"
-      className={`rounded-full font-semibold ${
+      className={`rounded-full font-semibold geo:border-4 geo:border-border geo:[border-style:ridge] ${
         variant === "primary"
           ? "bg-accent text-accent-text transition-opacity hover:opacity-90"
-          : "text-muted hover:bg-border"
+          : "text-muted hover:bg-border geo:hover:bg-text geo:hover:text-bg"
       } ${size === "md" ? "px-6 py-3" : "px-4 py-2 text-sm"}`}
       {...props}
     />

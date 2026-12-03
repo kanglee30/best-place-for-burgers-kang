@@ -22,7 +22,7 @@ export function ProductCard({
       prefetch={true}
       className="group block overflow-hidden rounded-2xl border border-border bg-surface transition-shadow hover:shadow-md"
     >
-      <div className="relative aspect-4/3 overflow-hidden bg-border">
+      <div className="relative aspect-16/9 overflow-hidden bg-border">
         <Image
           src={product.image}
           alt=""
