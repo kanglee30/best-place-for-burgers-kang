@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { EmptyState } from "@/components/ui/empty-state";
+import { TextLink } from "@/components/ui/text-link";
 import { filterProducts } from "@/lib/menu/filter-products";
 import type { Product } from "@/lib/menu/products";
 import { menuHref, readMenuFilters } from "@/lib/routes";
@@ -22,11 +23,8 @@ export function FilteredMenu({ products }: { products: Product[] }) {
 
 function NoMatches() {
   return (
-    <div className="py-16 text-center">
-      <p className="mb-4 text-muted">No matches.</p>
-      <Link href={menuHref()} className="font-semibold text-accent underline">
-        Clear filters
-      </Link>
-    </div>
+    <EmptyState message="No matches.">
+      <TextLink href={menuHref()}>Clear filters</TextLink>
+    </EmptyState>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 
 export default function ErrorPage({
   error,
@@ -14,18 +16,11 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <div className="py-16 text-center">
-      <h1 className="mb-2 text-3xl font-bold">Something went wrong</h1>
-      <p className="mb-4 text-muted">
-        We failed. It&apos;s not you. It&apos;s us.
-      </p>
-      <button
-        type="button"
-        onClick={retry}
-        className="rounded-full bg-accent px-6 py-3 font-semibold text-accent-text"
-      >
-        Try again
-      </button>
-    </div>
+    <EmptyState
+      title="Something went wrong"
+      message="We failed. It's not you. It's us."
+    >
+      <Button onClick={retry}>Try again</Button>
+    </EmptyState>
   );
 }

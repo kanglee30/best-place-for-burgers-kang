@@ -1,19 +1,16 @@
 import Link from "next/link";
 import { CartIcon } from "@/components/ui/icons";
-import { countItems, getCartItems } from "@/lib/cart/cart";
-import { readCart } from "@/lib/cart/cookie";
-import { getProducts } from "@/lib/menu/products";
+import { getCartCount } from "@/lib/cart/queries";
 import { cartHref } from "@/lib/routes";
+import { pluralize } from "@/lib/utils/format";
 
-// same count as cart page, skips ids no longer on the menu
+// no badge when the menu can't load
 export async function CartLinkWithCount() {
-  const [cart, products] = await Promise.all([readCart(), getProducts()]);
-  return <CartLink count={countItems(getCartItems(cart, products))} />;
+  return <CartLink count={(await getCartCount()) ?? 0} />;
 }
 
 export function CartLink({ count = 0 }: { count?: number }) {
-  const label =
-    count === 0 ? "Cart" : `Cart, ${count} ${count === 1 ? "item" : "items"}`;
+  const label = count === 0 ? "Cart" : `Cart, ${pluralize(count, "item")}`;
 
   return (
     <Link

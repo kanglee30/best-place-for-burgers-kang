@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { TrashIcon } from "@/components/ui/icons";
 import { canIncrease, type CartItem } from "@/lib/cart/cart";
-import { formatPrice } from "@/lib/format";
+import { formatPrice } from "@/lib/utils/format";
 import { productHref } from "@/lib/routes";
 
 type Props = {

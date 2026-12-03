@@ -1,4 +1,5 @@
 import type { Product } from "@/lib/menu/products";
+import { isRecord } from "@/lib/utils/validate";
 
 export type Cart = Record<string, number>;
 
@@ -16,13 +17,15 @@ export function cartFromJson(raw: string | undefined): Cart {
 
   try {
     const data: unknown = JSON.parse(raw);
-    if (typeof data !== "object" || data === null || Array.isArray(data)) {
-      return {};
-    }
+    if (!isRecord(data)) return {};
 
     const cart: Cart = {};
     for (const [id, quantity] of Object.entries(data)) {
-      if (Number.isInteger(quantity) && quantity > 0) {
+      if (
+        typeof quantity === "number" &&
+        Number.isInteger(quantity) &&
+        quantity > 0
+      ) {
         cart[id] = Math.min(quantity, MAX_QUANTITY);
       }
     }
@@ -67,7 +70,7 @@ export function countItems(items: CartItem[]) {
   return items.reduce((sum, item) => sum + item.quantity, 0);
 }
 
-export function getCartItems(cart: Cart, products: Product[]): CartItem[] {
+export function toCartItems(cart: Cart, products: Product[]): CartItem[] {
   return products
     .filter((product) => cart[product.id])
     .map((product) => ({
@@ -86,7 +89,7 @@ export function changeItemQuantity(
     items.map((item) => [item.product.id, item.quantity]),
   );
   const products = items.map((item) => item.product);
-  return getCartItems(setQuantity(cart, id, quantity), products);
+  return toCartItems(setQuantity(cart, id, quantity), products);
 }
 
 export function getCartTotal(items: CartItem[]) {

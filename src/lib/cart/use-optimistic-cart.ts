@@ -1,9 +1,11 @@
 import { startTransition, useOptimistic } from "react";
+import { runAction } from "@/lib/utils/action-result";
 import { clearCart, updateQuantity } from "./actions";
 import { changeItemQuantity, getCartTotal, type CartItem } from "./cart";
 
 type Update = (items: CartItem[]) => CartItem[];
 
+// on failure the optimistic items fall back to the server's when the transition ends
 export function useOptimisticCart(
   serverItems: CartItem[],
   onError: (message: string) => void,
@@ -18,22 +20,22 @@ export function useOptimisticCart(
       setOptimisticItems((current) =>
         changeItemQuantity(current, item.product.id, quantity),
       );
-      try {
-        await updateQuantity(item.product.id, quantity);
-      } catch {
-        onError(`Couldn't update ${item.product.name}. Please try again.`);
-      }
+      const result = await runAction(
+        () => updateQuantity(item.product.id, quantity),
+        `Couldn't update ${item.product.name}. Please try again.`,
+      );
+      if (!result.ok) onError(result.error);
     });
   }
 
   function clearAll() {
     startTransition(async () => {
       setOptimisticItems(() => []);
-      try {
-        await clearCart();
-      } catch {
-        onError("Couldn't clear your cart. Please try again.");
-      }
+      const result = await runAction(
+        clearCart,
+        "Couldn't clear your cart. Please try again.",
+      );
+      if (!result.ok) onError(result.error);
     });
   }
 

@@ -1,8 +1,10 @@
 "use client";
 
 import { startTransition } from "react";
+import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 import { addToCart } from "@/lib/cart/actions";
+import { runAction } from "@/lib/utils/action-result";
 
 type Props = {
   productId: string;
@@ -16,21 +18,13 @@ export function AddToCartButton({ productId, productName }: Props) {
     showToast(`Added ${productName} to cart`);
 
     startTransition(async () => {
-      try {
-        await addToCart(productId);
-      } catch {
-        showToast(`Couldn't add ${productName}. Please try again.`);
-      }
+      const result = await runAction(
+        () => addToCart(productId),
+        `Couldn't add ${productName}. Please try again.`,
+      );
+      if (!result.ok) showToast(result.error);
     });
   }
 
-  return (
-    <button
-      type="button"
-      onClick={handleClick}
-      className="rounded-full bg-accent px-6 py-3 font-semibold text-accent-text transition-opacity hover:opacity-90"
-    >
-      Add to cart
-    </button>
-  );
+  return <Button onClick={handleClick}>Add to cart</Button>;
 }

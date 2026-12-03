@@ -1,4 +1,5 @@
 import type { MenuFilters } from "@/lib/menu/filter-products";
+import { isProtein } from "@/lib/menu/menu-info";
 
 export function productHref(slug: string) {
   return `/products/${slug}`;
@@ -32,7 +33,7 @@ export function readMenuFilters(params: URLSearchParams): MenuFilters {
 
   return {
     search: params.get("search") ?? "",
-    protein: protein === "beef" || protein === "chicken" ? protein : undefined,
+    protein: isProtein(protein) ? protein : undefined,
     caloriesUnder: caloriesUnder > 0 ? caloriesUnder : undefined,
   };
 }

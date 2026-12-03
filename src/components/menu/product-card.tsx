@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPrice } from "@/lib/format";
+import { formatPrice } from "@/lib/utils/format";
 import type { Product } from "@/lib/menu/products";
 import { productHref } from "@/lib/routes";
 

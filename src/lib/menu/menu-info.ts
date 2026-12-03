@@ -1,7 +1,19 @@
 import type { Product, RawProduct } from "./products";
 
 export type Category = "burger" | "side" | "other";
-export type Protein = "beef" | "chicken";
+
+// protein filter options: add one here, the filter links and URL parsing follow
+export const PROTEINS = [
+  { protein: "beef", label: "Beef" },
+  { protein: "chicken", label: "Chicken" },
+] as const;
+
+// "beef" | "chicken", read off the list: any item ([number]), its protein field
+export type Protein = (typeof PROTEINS)[number]["protein"];
+
+export function isProtein(value: unknown): value is Protein {
+  return PROTEINS.some(({ protein }) => protein === value);
+}
 
 export type MenuInfo = {
   category: Category;

@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
+import { EmptyState } from "@/components/ui/empty-state";
+import { TextLink } from "@/components/ui/text-link";
 import { useToast } from "@/components/ui/toast";
 import type { CartItem } from "@/lib/cart/cart";
 import { useOptimisticCart } from "@/lib/cart/use-optimistic-cart";
-import { formatPrice } from "@/lib/format";
+import { formatPrice } from "@/lib/utils/format";
 import { menuHref } from "@/lib/routes";
 import { CartRow } from "./cart-row";
 
@@ -17,12 +18,9 @@ export function CartList({ items: serverItems }: { items: CartItem[] }) {
 
   if (items.length === 0) {
     return (
-      <div className="py-16 text-center">
-        <p className="mb-4 text-muted">Your cart is empty.</p>
-        <Link href={menuHref()} className="font-semibold text-accent underline">
-          Browse the menu
-        </Link>
-      </div>
+      <EmptyState message="Your cart is empty.">
+        <TextLink href={menuHref()}>Browse the menu</TextLink>
+      </EmptyState>
     );
   }
 

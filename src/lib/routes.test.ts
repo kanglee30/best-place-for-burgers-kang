@@ -1,23 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { menuHref, readMenuFilters } from "./routes";
 
+// 700: the Wall is 700 feet tall
+
 describe("menuHref", () => {
-  it("links to the plain menu without filters", () => {
+  it("links to the plain menu when no filters are set", () => {
     expect(menuHref()).toBe("/");
     expect(menuHref({ search: "", protein: undefined })).toBe("/");
   });
 
-  it("puts every filter in the query", () => {
+  it("puts every filter into the link", () => {
     expect(
-      menuHref({ search: "cheese", protein: "beef", caloriesUnder: 800 }),
-    ).toBe("/?search=cheese&protein=beef&caloriesUnder=800");
+      menuHref({ search: "Hot Pie", protein: "beef", caloriesUnder: 700 }),
+    ).toBe("/?search=Hot+Pie&protein=beef&caloriesUnder=700");
   });
 
-  it("reads back as the same filters", () => {
+  it("gives back the same filters when you read the link", () => {
     const filters = {
-      search: "bacon & egg",
+      search: "bread & salt",
       protein: "chicken",
-      caloriesUnder: 800,
+      caloriesUnder: 700,
     } as const;
     const query = menuHref(filters).replace("/?", "");
 
@@ -26,19 +28,19 @@ describe("menuHref", () => {
 });
 
 describe("readMenuFilters", () => {
-  it("reads every filter from the URL", () => {
+  it("pulls every filter out of the URL", () => {
     const params = new URLSearchParams(
-      "search=cheese&protein=beef&caloriesUnder=800",
+      "search=Winterfell&protein=beef&caloriesUnder=700",
     );
     expect(readMenuFilters(params)).toEqual({
-      search: "cheese",
+      search: "Winterfell",
       protein: "beef",
-      caloriesUnder: 800,
+      caloriesUnder: 700,
     });
   });
 
-  it("ignores values that aren't valid", () => {
-    const params = new URLSearchParams("protein=tofu&caloriesUnder=lots");
+  it("ignores values it doesn't recognise", () => {
+    const params = new URLSearchParams("protein=dragon&caloriesUnder=winter");
     expect(readMenuFilters(params)).toEqual({ search: "" });
   });
 });
