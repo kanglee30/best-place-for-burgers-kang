@@ -1,4 +1,4 @@
-# Burger Shop
+# Burge'R'Us
 
 Burger menu with search, filters and a cart.
 

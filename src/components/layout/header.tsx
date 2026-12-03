@@ -10,7 +10,8 @@ export function Header() {
     <header className="sticky top-0 z-10 border-b border-border bg-bg/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
         <Link href={menuHref()} className="text-lg font-bold">
-          Burger<span className="text-accent">Shop</span>
+          {/* Burger's last r doubles as the R */}
+          Burge<span className="text-accent">&apos;R&apos;</span>Us
         </Link>
 
         <div className="ml-auto w-full max-w-xs">

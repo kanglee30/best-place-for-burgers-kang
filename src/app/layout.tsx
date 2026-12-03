@@ -6,8 +6,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Burger Shop",
-    template: "%s | Burger Shop",
+    default: "Burge'R'Us",
+    template: "%s | Burge'R'Us",
   },
   description: "Order burgers, fries and more.",
 };
