@@ -1,15 +1,17 @@
-import type { RawProduct } from "./product";
+import type { Product } from "./products";
 
-export const FAKE_PRODUCTS: RawProduct[] = [
+// our own items, not in the feed, so they carry their menu info
+export const FAKE_PRODUCTS: Product[] = [
   {
     id: "5333",
     name: "Chicken Burger",
     price: 899,
     image: "https://images.unsplash.com/photo-1703219342329-fce8488cf443",
-    description:
-      "Grilled chicken",
+    description: "Grilled chicken",
     calorie: 690,
     slug: "lemon-pepper-chicken-burger",
+    category: "burger",
+    protein: "chicken",
   },
   {
     id: "0333",
@@ -19,28 +21,28 @@ export const FAKE_PRODUCTS: RawProduct[] = [
     description: "Light, crispy onion",
     calorie: 480,
     slug: "tempura-onion",
+    category: "side",
   },
   {
     id: "1333",
     name: "Kale Caesar",
     price: 509,
     image: "https://images.unsplash.com/photo-1594470603337-2e8778fda2be",
-    description:
-      "Shredded kale Caesar dressing.",
+    description: "Shredded kale Caesar dressing.",
     calorie: 180,
     slug: "kale-caesar",
+    category: "side",
   },
   {
     id: "2333",
     name: "Mystery Byrger",
     price: 1159,
     image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b",
-    description:
-      "Two Patties of Mystery Meat",
+    description: "Two Patties of Mystery Meat",
     calorie: 1150,
     slug: "the-mystery",
+    category: "burger",
   },
-
   {
     id: "4333",
     name: "Chicken Bites",
@@ -49,5 +51,7 @@ export const FAKE_PRODUCTS: RawProduct[] = [
     description: "Golden chicken bites with a smoky BBQ dip.",
     calorie: 430,
     slug: "chicken-bites",
+    category: "side",
+    protein: "chicken",
   },
 ];

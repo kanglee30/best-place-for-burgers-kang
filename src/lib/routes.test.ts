@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { menuHref, readMenuFilters } from "./route";
+import { menuHref, readMenuFilters } from "./routes";
 
 describe("menuHref", () => {
   it("links to the plain menu without filters", () => {

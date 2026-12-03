@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { FilterLinks } from "@/components/menu/filter_link";
-import { FilteredMenu } from "@/components/menu/filtered_menu";
-import { ProductGrid } from "@/components/menu/product_grid";
-import { getProducts } from "@/lib/menu/product";
+import { FilterLinks } from "@/components/menu/filter-links";
+import { FilteredMenu } from "@/components/menu/filtered-menu";
+import { ProductGrid } from "@/components/menu/product-grid";
+import { getProducts } from "@/lib/menu/products";
 
 export default async function MenuPage() {
   // cached, full menu in prerendered HTML

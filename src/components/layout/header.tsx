@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { Suspense, type ReactNode } from "react";
-import { SearchBox, SearchBoxFallback } from "@/components/menu/search_box";
-import { ThemeToggle } from "@/components/ui/theme_toggle";
-import { menuHref } from "@/lib/route";
+import { Suspense } from "react";
+import { CartLink, CartLinkWithCount } from "@/components/cart/cart-link";
+import { SearchBox, SearchBoxFallback } from "@/components/menu/search-box";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { menuHref } from "@/lib/routes";
 
-export function Header({ cartLink }: { cartLink: ReactNode }) {
+export function Header() {
   return (
-    <header className="sticky top-0 z-10 border-b border-border bg-bg">
+    <header className="sticky top-0 z-10 border-b border-border bg-bg/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
         <Link href={menuHref()} className="text-lg font-bold">
           Burger<span className="text-accent">Shop</span>
@@ -21,7 +22,10 @@ export function Header({ cartLink }: { cartLink: ReactNode }) {
 
         <ThemeToggle />
 
-        {cartLink}
+        {/* reads cart cookie, needs Suspense */}
+        <Suspense fallback={<CartLink />}>
+          <CartLinkWithCount />
+        </Suspense>
       </div>
     </header>
   );

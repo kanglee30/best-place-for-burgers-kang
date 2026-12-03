@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format";
-import type { Product } from "@/lib/menu/product";
-import { productHref } from "@/lib/route";
+import type { Product } from "@/lib/menu/products";
+import { productHref } from "@/lib/routes";
 
 type Props = {
   product: Product;

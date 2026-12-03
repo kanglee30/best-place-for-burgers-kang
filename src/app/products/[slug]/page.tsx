@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { BackButton } from "@/components/ui/back_button";
+import { BackButton } from "@/components/ui/back-button";
 import {
   ProductDetails,
   ProductDetailsSkeleton,
-} from "@/components/menu/product_detail";
-import { getProductBySlug, getProducts } from "@/lib/menu/product";
+} from "@/components/menu/product-details";
+import { getProductBySlug, getProducts } from "@/lib/menu/products";
+import { unsplashUrl } from "@/lib/unsplash";
 
 type Props = PageProps<"/products/[slug]">;
 
@@ -23,7 +24,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: product.name,
     description: product.description,
-    openGraph: { images: [product.image] },
+    openGraph: {
+      images: [
+        {
+          url: unsplashUrl(product.image, { width: 1200, height: 630 }),
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
   };
 }
 

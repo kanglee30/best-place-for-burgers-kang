@@ -47,7 +47,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toast && (
           <p
             key={toast.id}
-            className="rounded-full bg-text px-5 py-3 text-sm font-medium text-bg shadow-lg"
+            className="rounded-full bg-text px-5 py-3 text-sm font-medium text-bg shadow-lg transition duration-200 starting:translate-y-2 starting:opacity-0"
           >
             {toast.message}
           </p>

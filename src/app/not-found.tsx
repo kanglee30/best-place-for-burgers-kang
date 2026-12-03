@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { menuHref } from "@/lib/route";
+import { menuHref } from "@/lib/routes";
 
 export default function NotFound() {
   return (

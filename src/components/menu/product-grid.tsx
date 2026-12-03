@@ -1,19 +1,11 @@
-import { groupByCategory } from "@/lib/menu/menu_info";
-import type { Product } from "@/lib/menu/product";
-import { ProductCard } from "./product_card";
+import { groupByCategory } from "@/lib/menu/menu-info";
+import type { Product } from "@/lib/menu/products";
+import { ProductCard } from "./product-card";
 
 /** first row, above the fold */
 const FIRST_ROW_COUNT = 3;
 
 export function ProductGrid({ products }: { products: Product[] }) {
-  if (products.length === 0) {
-    return (
-      <p className="py-16 text-center text-muted">
-        Nothing on the menu. Too bad.
-      </p>
-    );
-  }
-
   return (
     <div className="space-y-10">
       {groupByCategory(products).map((section, sectionIndex) => (

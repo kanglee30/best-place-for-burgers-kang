@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
-import { FAKE_PRODUCTS } from "./fake_product";
-import { withMenuInfo, type MenuInfo } from "./menu_info";
+import { FAKE_PRODUCTS } from "./fake-products";
+import { withMenuInfo, type MenuInfo } from "./menu-info";
 
 export type RawProduct = {
   id: string;
@@ -27,7 +27,7 @@ export async function getProducts(): Promise<Product[]> {
   }
 
   const data: { products: RawProduct[] } = await res.json();
-  return [...data.products, ...FAKE_PRODUCTS].map(withMenuInfo);
+  return [...data.products.map(withMenuInfo), ...FAKE_PRODUCTS];
 }
 
 export async function getProductBySlug(slug: string) {

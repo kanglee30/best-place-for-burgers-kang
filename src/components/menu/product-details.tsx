@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { AddToCartButton } from "@/components/cart/add_to_cart_button";
+import { AddToCartButton } from "@/components/cart/add-to-cart-button";
 import { formatPrice } from "@/lib/format";
-import type { Product } from "@/lib/menu/product";
+import type { Product } from "@/lib/menu/products";
 
 type Props = {
   product: Product;

@@ -2,7 +2,7 @@
 
 import { startTransition } from "react";
 import { useToast } from "@/components/ui/toast";
-import { addToCart } from "@/lib/cart/action";
+import { addToCart } from "@/lib/cart/actions";
 
 type Props = {
   productId: string;

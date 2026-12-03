@@ -3,17 +3,16 @@
 import Link from "next/link";
 import { useToast } from "@/components/ui/toast";
 import type { CartItem } from "@/lib/cart/cart";
-import { useOptimisticCart } from "@/lib/cart/use_optimistic_cart";
+import { useOptimisticCart } from "@/lib/cart/use-optimistic-cart";
 import { formatPrice } from "@/lib/format";
-import { menuHref } from "@/lib/route";
-import { CartRow } from "./cart_row";
+import { menuHref } from "@/lib/routes";
+import { CartRow } from "./cart-row";
 
 export function CartList({ items: serverItems }: { items: CartItem[] }) {
   const showToast = useToast();
-  const { items, total, changeQuantity } = useOptimisticCart(
+  const { items, total, changeQuantity, clearAll } = useOptimisticCart(
     serverItems,
-    (item) =>
-      showToast(`Couldn't update ${item.product.name}. Please try again.`),
+    showToast,
   );
 
   if (items.length === 0) {
@@ -29,6 +28,16 @@ export function CartList({ items: serverItems }: { items: CartItem[] }) {
 
   return (
     <>
+      <div className="mb-3 flex justify-end">
+        <button
+          type="button"
+          onClick={clearAll}
+          className="rounded-full px-3 py-1 text-sm font-medium text-muted hover:bg-border hover:text-accent"
+        >
+          Clear all
+        </button>
+      </div>
+
       <ul className="divide-y divide-border rounded-2xl border border-border bg-surface">
         {items.map((item) => (
           <CartRow

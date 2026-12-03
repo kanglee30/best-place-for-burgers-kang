@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ArrowLeftIcon } from "@/components/ui/icon";
-import { menuHref } from "@/lib/route";
+import { ArrowLeftIcon } from "@/components/ui/icons";
+import { menuHref } from "@/lib/routes";
 
 export function BackButton() {
   const router = useRouter();

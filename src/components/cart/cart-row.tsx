@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { TrashIcon } from "@/components/ui/icon";
+import type { ComponentProps } from "react";
+import { TrashIcon } from "@/components/ui/icons";
 import { canIncrease, type CartItem } from "@/lib/cart/cart";
 import { formatPrice } from "@/lib/format";
-import { productHref } from "@/lib/route";
+import { productHref } from "@/lib/routes";
 
 type Props = {
   item: CartItem;
@@ -38,27 +39,23 @@ export function CartRow({ item, onDecrease, onIncrease, onRemove }: Props) {
       </div>
 
       <div className="flex items-center gap-2">
-        <button
-          type="button"
+        <QuantityButton
           onClick={onDecrease}
           aria-label={`Decrease quantity of ${product.name}`}
-          className='h-8 w-8 rounded-full border border-border font-semibold hover:bg-border disabled:opacity-40'
         >
           −
-        </button>
+        </QuantityButton>
         <span className="w-6 text-center tabular-nums">
           <span className="sr-only">Quantity </span>
           {quantity}
         </span>
-        <button
-          type="button"
+        <QuantityButton
           onClick={onIncrease}
           disabled={!canIncrease(quantity)}
           aria-label={`Increase quantity of ${product.name}`}
-          className='h-8 w-8 rounded-full border border-border font-semibold hover:bg-border disabled:opacity-40'
         >
           +
-        </button>
+        </QuantityButton>
       </div>
 
       <p className="w-20 text-right font-semibold tabular-nums">
@@ -74,5 +71,15 @@ export function CartRow({ item, onDecrease, onIncrease, onRemove }: Props) {
         <TrashIcon />
       </button>
     </li>
+  );
+}
+
+function QuantityButton(props: ComponentProps<"button">) {
+  return (
+    <button
+      type="button"
+      className="h-8 w-8 rounded-full border border-border font-semibold hover:bg-border disabled:opacity-40"
+      {...props}
+    />
   );
 }

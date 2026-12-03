@@ -1,5 +1,5 @@
-import type { Protein } from "./menu_info";
-import type { Product } from "./product";
+import type { Protein } from "./menu-info";
+import type { Product } from "./products";
 
 /** menu filters, each one is also a URL query param */
 export type MenuFilters = {

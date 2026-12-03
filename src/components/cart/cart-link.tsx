@@ -1,6 +1,15 @@
 import Link from "next/link";
-import { CartIcon } from "@/components/ui/icon";
-import { cartHref } from "@/lib/route";
+import { CartIcon } from "@/components/ui/icons";
+import { countItems, getCartItems } from "@/lib/cart/cart";
+import { readCart } from "@/lib/cart/cookie";
+import { getProducts } from "@/lib/menu/products";
+import { cartHref } from "@/lib/routes";
+
+// same count as cart page, skips ids no longer on the menu
+export async function CartLinkWithCount() {
+  const [cart, products] = await Promise.all([readCart(), getProducts()]);
+  return <CartLink count={countItems(getCartItems(cart, products))} />;
+}
 
 export function CartLink({ count = 0 }: { count?: number }) {
   const label =

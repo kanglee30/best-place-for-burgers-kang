@@ -6,10 +6,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // menu API images all on Unsplash
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
-    ],
+    // menu images all on Unsplash, their CDN resizes them
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
   },
   // Tailwind as a Turbopack loader
   turbopack: {

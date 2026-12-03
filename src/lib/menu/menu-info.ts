@@ -1,4 +1,4 @@
-import type { Product, RawProduct } from "./product";
+import type { Product, RawProduct } from "./products";
 
 export type Category = "burger" | "side" | "other";
 export type Protein = "beef" | "chicken";
@@ -8,22 +8,14 @@ export type MenuInfo = {
   protein?: Protein;
 };
 
+// feed items by slug, the feed has no category or protein
 const MENU_INFO: Record<string, MenuInfo> = {
-  // from the feed
   "burger-a": { category: "burger", protein: "beef" },
   "black-burger": { category: "burger", protein: "beef" },
   "bacon-egg": { category: "burger", protein: "beef" },
   "mushroom-burger": { category: "burger", protein: "beef" },
   "chicken-burger": { category: "burger", protein: "chicken" },
   fries: { category: "side" },
-
-  // fake items, see fake-products.ts
-  "lemon-pepper-chicken-burger": { category: "burger", protein: "chicken" },
-  "tempura-onion-petals": { category: "side" },
-  "kale-caesar": { category: "side" },
-  "the-heavyweight": { category: "burger", protein: "beef" },
-  "blue-cheese-burger": { category: "burger", protein: "beef" },
-  "chicken-bites": { category: "side", protein: "chicken" },
 };
 
 const OTHER: MenuInfo = { category: "other" };

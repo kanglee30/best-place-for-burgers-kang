@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CALORIE_LIMIT, type MenuFilters } from "@/lib/menu/filter_product";
-import { menuHref } from "@/lib/route";
+import { CALORIE_LIMIT, type MenuFilters } from "@/lib/menu/filter-products";
+import { menuHref } from "@/lib/routes";
 
 export function FilterLinks({ filters }: { filters: MenuFilters }) {
   const beefOn = filters.protein === "beef";

@@ -1,6 +1,6 @@
 "use client";
 
-import { MoonIcon, SunIcon } from "@/components/ui/icon";
+import { MoonIcon, SunIcon } from "@/components/ui/icons";
 
 export function ThemeToggle() {
   // saved for next visit, read by theme script in layout.tsx

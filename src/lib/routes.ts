@@ -1,4 +1,4 @@
-import type { MenuFilters } from "@/lib/menu/filter_product";
+import type { MenuFilters } from "@/lib/menu/filter-products";
 
 export function productHref(slug: string) {
   return `/products/${slug}`;
@@ -17,7 +17,7 @@ export function menuHref(filters: MenuFilters = {}) {
 }
 
 /** filters as query params, empty ones left out */
-export function menuParams(filters: MenuFilters) {
+function menuParams(filters: MenuFilters) {
   const params = new URLSearchParams();
   for (const [name, value] of Object.entries(filters)) {
     if (value) params.set(name, String(value));

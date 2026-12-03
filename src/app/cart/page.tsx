@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { CartList } from "@/components/cart/cart_list";
-import { getCartItems } from "@/lib/cart/cart";
-import { readCart } from "@/lib/cart/cookie";
-import { getProducts } from "@/lib/menu/product";
+import { CartList } from "@/components/cart/cart-list";
+import { RecentCartPrompt } from "@/components/cart/recent-cart-prompt";
+import { countItems, getCartItems } from "@/lib/cart/cart";
+import { readCart, readRecentCart } from "@/lib/cart/cookie";
+import { getProducts } from "@/lib/menu/products";
 
 export const metadata: Metadata = { title: "Cart" };
 
@@ -19,6 +20,17 @@ export default function CartPage() {
 }
 
 async function CartContents() {
-  const [cart, products] = await Promise.all([readCart(), getProducts()]);
-  return <CartList items={getCartItems(cart, products)} />;
+  const [cart, recent, products] = await Promise.all([
+    readCart(),
+    readRecentCart(),
+    getProducts(),
+  ]);
+  const recentCount = countItems(getCartItems(recent, products));
+
+  return (
+    <>
+      {recentCount > 0 && <RecentCartPrompt count={recentCount} />}
+      <CartList items={getCartItems(cart, products)} />
+    </>
+  );
 }

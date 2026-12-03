@@ -1,4 +1,4 @@
-import type { Product } from "@/lib/menu/product";
+import type { Product } from "@/lib/menu/products";
 
 export type Cart = Record<string, number>;
 
@@ -48,6 +48,15 @@ export function setQuantity(cart: Cart, id: string, quantity: number): Cart {
 
 export function addItem(cart: Cart, id: string): Cart {
   return setQuantity(cart, id, (cart[id] ?? 0) + 1);
+}
+
+/** other's quantities added on top, still capped */
+export function mergeCarts(cart: Cart, other: Cart): Cart {
+  return Object.entries(other).reduce(
+    (merged, [id, quantity]) =>
+      setQuantity(merged, id, (merged[id] ?? 0) + quantity),
+    cart,
+  );
 }
 
 export function canIncrease(quantity: number) {
